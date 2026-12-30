@@ -19,10 +19,12 @@ class ManagedNode(udi_interface.Node):
         self.runtime=runtime
         self.sid=sid
         self.zone=zone
-        self.hint=[0,0,0,0]
+        self.hint=[1,12,1,0] if zone is not None else [0,0,0,0]
 
     def updateDrivers(self,drivers):
         super().updateDrivers(drivers)
+        allowed={d["driver"] for d in type(self).drivers}
+        self.drivers=[d for d in self.drivers if d["driver"] in allowed]
         current={d["driver"]:d for d in self.drivers}
         for d in type(self).drivers:
             if d["driver"] not in current:
@@ -58,8 +60,14 @@ class ManagedNode(udi_interface.Node):
             v=command_value(command)
             if cmd=="SET_MODE": self.send("mode",MODES[int(v)].lower())
             elif cmd=="SET_FAN": self.send("fan",{1:"auto",2:"low",3:"med",4:"high"}[int(v)])
-            elif cmd=="SET_HEAT": self.send("heat",v)
-            elif cmd=="SET_COOL": self.send("cool",v)
+            elif cmd=="CLISPH": self.send("heat",v)
+            elif cmd=="CLISPC": self.send("cool",v)
+            elif cmd=="CLIMD":
+                if v!=int(v): raise ValueError
+                self.send("mode",{0:"off",1:"heat",2:"cool",3:"auto"}[int(v)])
+            elif cmd=="CLIFS":
+                if v!=int(v): raise ValueError
+                self.send("fan",{0:"auto",1:"low",3:"high",5:"med"}[int(v)])
             elif cmd=="SET_VACATION": self.send("vacation",v)
             elif cmd=="SET_DISPLAY": self.send("display_zone",int(v))
             elif cmd=="SET_HOLD": self.send("hold",v)
@@ -113,9 +121,13 @@ def zone_values(s,z):
     if f=="med": f="Medium"
     temp=val("Temperature")
     if temp is None: temp=cl.get("temperature")
-    stats={"GV1":encode(temp,"temperature"),"GV2":encode(val("Humidity"),"percent"),
-           "GV3":encode(cl.get("heat"),"temperature"),"GV4":encode(cl.get("cool"),"temperature"),
-           "GV5":choice(state,MODES),"GV6":choice(cl.get("action"),ACTIONS),
+    stats={"ST":encode(temp,"temperature"),"CLIHUM":encode(val("Humidity"),"percent"),
+           "CLISPH":encode(cl.get("heat"),"temperature"),
+           "CLISPC":encode(cl.get("cool"),"temperature"),
+           "CLIMD":{1:0,2:1,3:2,4:3}.get(choice(state,MODES),255),
+           "CLIHCS":{1:0,2:0,3:1,4:2,5:3}.get(choice(cl.get("action"),ACTIONS),255),
+           "CLIFS":{1:0,2:1,3:5,4:3}.get(choice(f,FANS),255),
+           "GV6":choice(cl.get("action"),ACTIONS),
            "GV7":choice(f,FANS),"GV8":hold(val("Hold State")),"GV9":encode(val("Hold Minutes"),"number"),
            "GV10":boolean(val("Occupancy")),"GV11":boolean(val("Away")),
            "GV12":encode(val("Damper"),"percent"),"GV13":choice(cl.get("preset"),PRESETS)}
@@ -124,8 +136,8 @@ def zone_values(s,z):
     if stats["GV8"]==2 and isinstance(end,str) and re.fullmatch(r"[0-9]{2}:[0-9]{2}",end):
         h,m=map(int,end.split(":"));stats["GV14"]=h*60+m
     # Main thermostat validity is defined by temperature and setpoints, not optional damper/occupancy.
-    core=[stats[k] for k in ("GV1","GV3","GV4")]
-    stats["ST"]=0 if all(x==UNKNOWN for x in core) else 1 if all(x!=UNKNOWN for x in core) else 2
+    core=[stats[k] for k in ("ST","CLISPH","CLISPC")]
+    stats["GV1"]=0 if all(x==UNKNOWN for x in core) else 1 if all(x!=UNKNOWN for x in core) else 2
     return stats
 
 class NodePublisher:

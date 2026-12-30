@@ -46,12 +46,14 @@
   </nodeDef>
   <nodeDef id="carrierzone" nls="carrierzone">
     <sts>
-      <st id="ST" editor="quality" />
-      <st id="GV1" editor="temperature" />
-      <st id="GV2" editor="percent" />
-      <st id="GV3" editor="temperature" />
-      <st id="GV4" editor="temperature" />
-      <st id="GV5" editor="mode" />
+      <st id="ST" editor="temperature" />
+      <st id="CLISPH" editor="temperature" />
+      <st id="CLISPC" editor="temperature" />
+      <st id="CLIMD" editor="thermostat_mode" />
+      <st id="CLIHUM" editor="percent" />
+      <st id="CLIHCS" editor="thermostat_action" />
+      <st id="CLIFS" editor="thermostat_fan" />
+      <st id="GV1" editor="quality" />
       <st id="GV6" editor="action" />
       <st id="GV7" editor="fan" />
       <st id="GV8" editor="hold" />
@@ -66,17 +68,17 @@
       <sends />
       <accepts>
         <cmd id="QUERY" />
-        <cmd id="SET_HEAT">
-          <p id="" editor="setpoint" />
+        <cmd id="CLISPH">
+          <p id="" editor="setpoint" init="CLISPH" />
         </cmd>
-        <cmd id="SET_COOL">
-          <p id="" editor="setpoint" />
+        <cmd id="CLISPC">
+          <p id="" editor="setpoint" init="CLISPC" />
         </cmd>
-        <cmd id="SET_MODE">
-          <p id="" editor="mode_command" />
+        <cmd id="CLIMD">
+          <p id="" editor="thermostat_mode_command" init="CLIMD" />
         </cmd>
-        <cmd id="SET_FAN">
-          <p id="" editor="fan_command" />
+        <cmd id="CLIFS">
+          <p id="" editor="thermostat_fan_command" init="CLIFS" />
         </cmd>
         <cmd id="SET_HOLD">
           <p id="" editor="hold_command" />

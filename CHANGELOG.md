@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3
+
+- Native IoX thermostat drivers and device classification for UD Mobile.
+- Standard thermostat commands with Carrier-specific controls retained.
+- Browser-based ESP32 firmware installer preview linked from the dashboard.
+- Simplified first-time installation instructions.
+
 ## 0.1.2
 - Fixed shutdown timing that could cause internal server errors during restarts and reinstalls.
 

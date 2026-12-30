@@ -66,4 +66,19 @@
   <editor id="preset_command">
     <range uom="25" subset="1,2,3,4,5,6,7,8" nls="preset_command" />
   </editor>
+  <editor id="thermostat_mode">
+    <range uom="67" subset="0,1,2,3,255" nls="thermostat_mode" />
+  </editor>
+  <editor id="thermostat_mode_command">
+    <range uom="67" subset="0,1,2,3" nls="thermostat_mode_command" />
+  </editor>
+  <editor id="thermostat_action">
+    <range uom="66" subset="0,1,2,3,255" nls="thermostat_action" />
+  </editor>
+  <editor id="thermostat_fan">
+    <range uom="68" subset="0,1,3,5,255" nls="thermostat_fan" />
+  </editor>
+  <editor id="thermostat_fan_command">
+    <range uom="68" subset="0,1,3,5" nls="thermostat_fan_command" />
+  </editor>
 </editors>

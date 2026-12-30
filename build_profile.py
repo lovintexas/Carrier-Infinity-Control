@@ -21,6 +21,10 @@ def main():
         e=ET.SubElement(editors,"editor",id=key)
         ET.SubElement(e,"range",uom="25",subset=",".join(map(str,labels)),nls=key)
         nls.extend(f"{key}-{k} = {v}" for k,v in labels.items())
+    for key,(uom,labels) in NATIVE_ENUMS.items():
+        e=ET.SubElement(editors,"editor",id=key)
+        ET.SubElement(e,"range",uom=str(uom),subset=",".join(map(str,labels)),nls=key)
+        nls.extend(f"{key}-{k} = {v}" for k,v in labels.items())
     write("editor/editors.xml",editors)
     names={"controller":"Carrier Infinity Control","system":"HVAC System","zone":"Thermostat",
            **{key:name for key,(name,_) in GROUPS.items()}}
@@ -35,7 +39,11 @@ def main():
         cmds=ET.SubElement(d,"cmds");ET.SubElement(cmds,"sends");accept=ET.SubElement(cmds,"accepts")
         for cmd,(label,editor) in COMMANDS[gid].items():
             tag=ET.SubElement(accept,"cmd",id=cmd)
-            if editor: ET.SubElement(tag,"p",id="",editor=editor)
+            if editor:
+                attrs={"id":"","editor":editor}
+                if gid=="zone" and cmd in ("CLISPH","CLISPC","CLIMD","CLIFS"):
+                    attrs["init"]=cmd
+                ET.SubElement(tag,"p",attrs)
             nls.append(f"CMD-{nid}-{cmd}-NAME = {label}")
     write("nodedef/nodedefs.xml",defs)
     # Standard command name translations are global on IoX; also keep node-specific labels.

@@ -1,4 +1,4 @@
-# Carrier Infinity Control — v0.1.2
+# Carrier Infinity Control — v0.1.3
 
 Local control and monitoring of communicating Carrier Infinity and Bryant Evolution
 HVAC systems from Universal Devices IoX (eisy or Polisy), through a separately
@@ -8,33 +8,34 @@ with every Carrier or Bryant model.
 
 ## Getting started
 
-1. Install and configure an ESP32 with an appropriate RS485 interface and
-   [InfinitESP](https://github.com/nebulous/infinitesp). Follow its hardware and
-   commissioning instructions for your equipment. Configure one climate entity
-   per actual zone; this plugin recognizes standard InfinitESP English entity names.
-   Use SAM emulation only when there is no other SAM at the same bus address.
-   Do not enable raw register writes, zone-controller emulation, or experimental
-   heat-source/NIM controls for this plugin.
-2. Reserve the ESP32's private IPv4 address in DHCP. From eisy/Polisy, allow TCP
-   **6053** (ESPHome native API) and optionally **23** (SAM ASCII). Restrict both
-   ports to trusted hosts, particularly the unencrypted SAM port. There is no need
-   for broadcast discovery across VLANs or for port 2373. Restrict OTA and
-   administration ports separately; never expose them to the internet.
-3. Install the plugin. The first install on FreeBSD can take several minutes
-   or longer while Python dependencies build. **IoX API Access is not required**.
-4. Open the plugin Overview and click the HTTPS dashboard link in the first-time
-   setup notice. Enter its single-use setup code (expires in 15 minutes), create a
-   password, then sign in as **admin**. A self-signed certificate is generated
-   locally on first start. Verify you are connecting to your trusted local device.
-5. Under **Systems & settings**, add a system name and the ESP32 IP. Leave API
-   port 6053 and SAM port 23 unless your firmware uses different ports.
-   Enable API encryption and supply the key only if configured on the ESP32.
-   A blank key on an existing encrypted system keeps its saved key.
-6. Save and allow time for discovery and bus data. The plugin connects automatically.
-   Subsequent visits use the clickable dashboard link in Configuration Help
-   (HTTPS port **8782** on the eisy/Polisy). No restart is required for normal
-   system edits. Up to 12 independent bridges may be configured, each with up to
-   eight declared climate zones.
+1. Install Carrier Infinity Control from the plugin store.
+   The first installation may take several minutes while Python
+   dependencies build. IoX API Access is not required.
+2. Open the plugin Overview and follow the one-time setup notice.
+   Create your web password and sign in as admin.
+3. Under **Systems & settings**, click **Install ESP32 firmware**.
+   The [browser installer](https://lovintexas.github.io/Carrier-Infinity-Control/installer/)
+   provides a single-zone Waveshare ESP32-S3-Relay-6CH development preview.
+   USB flashing and Wi-Fi provisioning of this particular build are
+   pending hardware validation. Existing InfinitESP users can skip this step.
+4. Follow the [InfinitESP hardware instructions](https://github.com/nebulous/infinitesp)
+   for wiring and commissioning. Do not install a second SAM on a bus
+   with an existing SAM. Keep raw register writes and experimental
+   equipment emulation disabled.
+5. Reserve the bridge's private IPv4 address in your router. Allow eisy
+   to reach TCP port 6053 and, if SAM is enabled, port 23. Restrict access
+   to trusted hosts and never expose these ports to the internet.
+6. Add the bridge name and IP address under **Systems & settings**.
+   Enable API encryption only if configured on the bridge.
+7. Save and allow time for discovery and IoX node creation. Normal
+   configuration changes do not require a plugin restart.
+
+Up to 12 independent bridges are supported, each with up to eight
+appropriately configured thermostat zones.
+
+The HTML dashboard is available through the clickable link in
+Configuration Help, using HTTPS port 8782.
+
 
 ## IoX nodes and dashboard
 
