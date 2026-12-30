@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+- Corrected IoX node hierarchy.
+- Verified thermostat setpoints, schedule resumption, and fan control on legacy Carrier equipment.
+
 ## 0.1.0 — Initial development release
 - Multi-system Carrier Infinity/Bryant Evolution integration using InfinitESP.
 - Local thermostat controls, setpoints, holds, Away, fan and vacation settings.

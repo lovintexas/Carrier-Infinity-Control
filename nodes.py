@@ -159,12 +159,12 @@ class NodePublisher:
             node,new=self.ensure("system",name,sid)
             node.values(system_values(s),force=force or new)
             for z in s["known"].get("zones",[]):
-                child,new=self.ensure("zone",f"{name} - Zone {z}",sid,z,node.address)
+                child,new=self.ensure("zone",f"{name} - Zone {z}",sid,z)
                 child.values(zone_values(s,z),force=force or new)
             for gid in s["known"].get("groups",[]):
                 if gid not in GROUPS: continue
                 label,fields=GROUPS[gid]
-                child,new=self.ensure(gid,f"{name} - {label}",sid,primary=node.address)
+                child,new=self.ensure(gid,f"{name} - {label}",sid)
                 online=s.get("connected",False) if gid=="diagnostics" else s.get("bus",False)
                 if gid in ADVANCED_GROUPS and not c.get("publish_advanced"): online=False
                 def rv(key):

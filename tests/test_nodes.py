@@ -6,7 +6,7 @@ import unittest
 
 class MockNode:
     def __init__(self,poly,primary,address,name):
-        self.poly=poly;self.address=address;self.name=name
+        self.poly=poly;self.address=address;self.name=name;self.primary=primary
         self.drivers=copy.deepcopy(type(self).drivers)
     def setDriver(self,key,val,report=True,force=False,uom=None):
         d=next(d for d in self.drivers if d["driver"]==key)
@@ -45,6 +45,7 @@ class NodesTests(unittest.TestCase):
         self.assertEqual(n.getDriver("GV1"),UNKNOWN)
         self.assertEqual(n.getDriver("ST"),0)
         self.assertEqual(len(p.nodes),4)
+        self.assertTrue(all(n.primary == 'controller' for n in p.nodes.values()))
     def test_profiles_match_node_classes(self):
         base=Path(__file__).resolve().parents[1]/"profile"
         defs=ET.parse(base/"nodedef/nodedefs.xml").getroot()

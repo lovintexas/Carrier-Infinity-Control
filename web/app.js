@@ -91,7 +91,7 @@ function renderDiagnostics(){
 function fill(c){editing=c?.id||"";$("edit-title").textContent=editing?"Edit system":"Add an InfinitESP bridge";$("name").value=c?.name||"";$("host").value=c?.host||"";$("port").value=c?.port??6053;$("sam-port").value=c?.sam_port??23;$("enabled").checked=c?.enabled??true;$("sam-enabled").checked=c?.sam_enabled??true;$("advanced").checked=c?.publish_advanced??true;$("encrypted").checked=c?.encrypted??false;$("key").value="";$("key-label").hidden=!$("encrypted").checked;}
 function renderSettings(){const list=$("system-list");list.replaceChildren();for(const s of snapshot.systems){const c=s.config;list.append(append(el("div",undefined,"reading"),append(el("div"),el("strong",c.name),el("p",c.host,"muted")),append(el("div",undefined,"row"),badge(s),button("Edit",()=>fill(c)))));}if(!snapshot.systems.length)list.append(el("p","No systems configured.","muted"));$("restart").disabled=!snapshot.restart_supported;}
 function render(){
-  $("version").textContent=snapshot.version||"0.1.0";
+  $("version").textContent=snapshot.version||"0.1.1";
   const n=snapshot.systems.filter(s=>s.bus).length;
   $("connection").textContent=n+" / "+snapshot.systems.length+" systems online";$("connection").className="badge "+(n?"ok":"warn");
   if(active==="overview")renderOverview();if(active==="equipment")renderDiagnostics();if(active==="settings")renderSettings();
