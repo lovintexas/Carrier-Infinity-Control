@@ -10,7 +10,7 @@ import tempfile
 import uuid
 from pathlib import Path
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 UNKNOWN = -9999
 MAX_SYSTEMS = 12
 MODES = {0:"Unknown",1:"Off",2:"Heat",3:"Cool",4:"Auto"}

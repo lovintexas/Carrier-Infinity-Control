@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2
+- Fixed shutdown timing that could cause internal server errors during restarts and reinstalls.
+
 ## 0.1.1
 - Corrected IoX node hierarchy.
 - Verified thermostat setpoints, schedule resumption, and fan control on legacy Carrier equipment.

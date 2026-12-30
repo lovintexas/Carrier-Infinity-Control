@@ -1,4 +1,4 @@
-# Carrier Infinity Control — v0.1.1
+# Carrier Infinity Control — v0.1.2
 
 Local control and monitoring of communicating Carrier Infinity and Bryant Evolution
 HVAC systems from Universal Devices IoX (eisy or Polisy), through a separately
