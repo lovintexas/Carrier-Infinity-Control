@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carrier Infinity Control</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<aside class="sidebar"><div class="brand"><span class="brand-mark">C</span><span>Carrier Infinity<br><strong>Control</strong></span></div>
+<nav><button class="nav active" data-page="overview">Overview</button><button class="nav" data-page="equipment">Equipment diagnostics</button><button class="nav" data-page="settings">Systems &amp; settings</button></nav>
+<div class="sidebar-bottom"><span id="connection" class="badge">Connecting</span><small>Version <span id="version">0.1.0</span></small><button id="logout" class="nav">Sign out</button></div></aside>
+<main class="workspace">
+<div id="message" class="message" role="status" hidden></div>
+<section id="overview" class="page">
+<header><div><h1>System overview</h1><p class="muted">Thermostat status and local control</p></div><button class="refresh primary">Refresh now</button></header>
+<div id="systems" data-live></div>
+</section>
+<section id="equipment" class="page" hidden>
+<header><div><h1>Equipment diagnostics</h1><p class="muted">Live readings from each InfinitESP bridge</p></div><button class="refresh primary">Refresh now</button></header>
+<label class="check"><input id="show-unavailable" type="checkbox" checked> Show unavailable readings</label><div id="diagnostics" data-live></div>
+</section>
+<section id="settings" class="page" hidden>
+<header><div><h1>Systems &amp; settings</h1><p class="muted">Manage local connections and web access</p></div></header>
+<div class="card"><h2>Configured systems</h2><div id="system-list"></div><button id="add-system" class="secondary">Add system</button></div>
+<div class="card"><h2 id="edit-title">Add an InfinitESP bridge</h2><form id="system-form">
+<div class="fields"><label>System name<input id="name" required maxlength="48" placeholder="Upstairs"></label><label>ESP32 private IPv4 address<input id="host" required placeholder="192.168.x.x"></label><label>ESPHome API port<input id="port" type="number" value="6053" min="1" max="65535" required></label><label>SAM TCP port<input id="sam-port" type="number" value="23" min="1" max="65535" required></label></div>
+<label class="check"><input id="enabled" type="checkbox" checked> Enable this system</label>
+<label class="check"><input id="sam-enabled" type="checkbox" checked> Use SAM interface (setpoints, hold commands and bus counters)</label>
+<label class="check"><input id="advanced" type="checkbox" checked> Publish advanced equipment nodes to IoX when data are available</label>
+<label class="check"><input id="encrypted" type="checkbox"> ESPHome API encryption enabled</label>
+<label id="key-label" hidden>ESPHome encryption key<input id="key" type="password" autocomplete="off" placeholder="Leave blank to keep existing key"></label>
+<p class="muted">Use a reserved IP address. Allow eisy to connect to the ESP32 on TCP 6053 and, if SAM is enabled, TCP 23. Restrict this unencrypted SAM port to trusted hosts. IoX API Access is not required.</p>
+<button class="primary" type="submit">Save system</button> <button class="secondary" type="button" id="cancel-edit">Clear</button>
+</form></div>
+<div class="card"><h2>Change web password</h2><form id="password-form"><label>Current password<input id="current" type="password" autocomplete="current-password" required></label><label>New password<input id="new" type="password" minlength="12" autocomplete="new-password" required></label><label>Confirm password<input id="confirm" type="password" minlength="12" autocomplete="new-password" required></label><button class="primary" type="submit">Change password</button></form></div>
+<div class="card"><h2>Plugin maintenance</h2><p class="muted">Restart this plugin only. Changes to system connections normally take effect automatically.</p><button id="restart" class="secondary">Restart plugin</button></div>
+</section>
+</main></body></html>

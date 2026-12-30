@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<editors>
+  <editor id="number">
+    <range uom="56" min="-9999" max="2147483647" prec="2" />
+  </editor>
+  <editor id="count">
+    <range uom="56" min="0" max="1000" prec="0" />
+  </editor>
+  <editor id="temperature">
+    <range uom="17" min="-9999" max="1000" prec="2" />
+  </editor>
+  <editor id="percent">
+    <range uom="51" min="-9999" max="100" prec="2" />
+  </editor>
+  <editor id="setpoint">
+    <range uom="17" min="40" max="99" prec="0" step="1" />
+  </editor>
+  <editor id="vacation_command">
+    <range uom="56" min="0" max="8760" prec="0" step="1" />
+  </editor>
+  <editor id="zone_command">
+    <range uom="56" min="1" max="8" prec="0" step="1" />
+  </editor>
+  <editor id="hold_command">
+    <range uom="56" min="0" max="1425" prec="0" step="15" />
+  </editor>
+  <editor id="clock_command">
+    <range uom="56" min="0" max="1439" prec="0" step="1" />
+  </editor>
+  <editor id="connection">
+    <range uom="25" subset="0,1,2,3,4" nls="connection" />
+  </editor>
+  <editor id="quality">
+    <range uom="25" subset="0,1,2" nls="quality" />
+  </editor>
+  <editor id="mode">
+    <range uom="25" subset="0,1,2,3,4" nls="mode" />
+  </editor>
+  <editor id="fan">
+    <range uom="25" subset="0,1,2,3,4" nls="fan" />
+  </editor>
+  <editor id="action">
+    <range uom="25" subset="0,1,2,3,4,5,6" nls="action" />
+  </editor>
+  <editor id="hold">
+    <range uom="25" subset="0,1,2,3" nls="hold" />
+  </editor>
+  <editor id="heat_source">
+    <range uom="25" subset="0,1,2,3,4" nls="heat_source" />
+  </editor>
+  <editor id="yesno">
+    <range uom="25" subset="0,1,2" nls="yesno" />
+  </editor>
+  <editor id="preset">
+    <range uom="25" subset="0,1,2,3,4,5,6,7,8" nls="preset" />
+  </editor>
+  <editor id="command_result">
+    <range uom="25" subset="0,1,2,3,4" nls="command_result" />
+  </editor>
+  <editor id="mode_command">
+    <range uom="25" subset="1,2,3,4" nls="mode_command" />
+  </editor>
+  <editor id="fan_command">
+    <range uom="25" subset="1,2,3,4" nls="fan_command" />
+  </editor>
+  <editor id="preset_command">
+    <range uom="25" subset="1,2,3,4,5,6,7,8" nls="preset_command" />
+  </editor>
+</editors>

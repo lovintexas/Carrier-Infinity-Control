@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodeDefs>
+  <nodeDef id="carrierctrl" nls="carrierctrl">
+    <sts>
+      <st id="ST" editor="connection" />
+      <st id="GV1" editor="count" />
+      <st id="GV2" editor="count" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+        <cmd id="REFRESH" />
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carriersys" nls="carriersys">
+    <sts>
+      <st id="ST" editor="connection" />
+      <st id="GV1" editor="yesno" />
+      <st id="GV2" editor="mode" />
+      <st id="GV3" editor="temperature" />
+      <st id="GV4" editor="number" />
+      <st id="GV5" editor="number" />
+      <st id="GV6" editor="number" />
+      <st id="GV7" editor="count" />
+      <st id="GV8" editor="command_result" />
+      <st id="GV9" editor="temperature" />
+      <st id="GV10" editor="temperature" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+        <cmd id="SET_MODE">
+          <p id="" editor="mode_command" />
+        </cmd>
+        <cmd id="SET_VACATION">
+          <p id="" editor="vacation_command" />
+        </cmd>
+        <cmd id="SET_DISPLAY">
+          <p id="" editor="zone_command" />
+        </cmd>
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carrierzone" nls="carrierzone">
+    <sts>
+      <st id="ST" editor="quality" />
+      <st id="GV1" editor="temperature" />
+      <st id="GV2" editor="percent" />
+      <st id="GV3" editor="temperature" />
+      <st id="GV4" editor="temperature" />
+      <st id="GV5" editor="mode" />
+      <st id="GV6" editor="action" />
+      <st id="GV7" editor="fan" />
+      <st id="GV8" editor="hold" />
+      <st id="GV9" editor="number" />
+      <st id="GV10" editor="yesno" />
+      <st id="GV11" editor="yesno" />
+      <st id="GV12" editor="percent" />
+      <st id="GV13" editor="preset" />
+      <st id="GV14" editor="number" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+        <cmd id="SET_HEAT">
+          <p id="" editor="setpoint" />
+        </cmd>
+        <cmd id="SET_COOL">
+          <p id="" editor="setpoint" />
+        </cmd>
+        <cmd id="SET_MODE">
+          <p id="" editor="mode_command" />
+        </cmd>
+        <cmd id="SET_FAN">
+          <p id="" editor="fan_command" />
+        </cmd>
+        <cmd id="SET_HOLD">
+          <p id="" editor="hold_command" />
+        </cmd>
+        <cmd id="PERMANENT" />
+        <cmd id="SCHEDULE" />
+        <cmd id="AWAY_ON" />
+        <cmd id="AWAY_OFF" />
+        <cmd id="SET_PRESET">
+          <p id="" editor="preset_command" />
+        </cmd>
+        <cmd id="SET_UNTIL">
+          <p id="" editor="clock_command" />
+        </cmd>
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carrieridu" nls="carrieridu">
+    <sts>
+      <st id="ST" editor="quality" />
+      <st id="GV1" editor="number" />
+      <st id="GV2" editor="number" />
+      <st id="GV3" editor="number" />
+      <st id="GV4" editor="number" />
+      <st id="GV5" editor="heat_source" />
+      <st id="GV6" editor="yesno" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carrieridurt" nls="carrieridurt">
+    <sts>
+      <st id="ST" editor="quality" />
+      <st id="GV1" editor="number" />
+      <st id="GV2" editor="number" />
+      <st id="GV3" editor="number" />
+      <st id="GV4" editor="number" />
+      <st id="GV5" editor="number" />
+      <st id="GV6" editor="number" />
+      <st id="GV7" editor="number" />
+      <st id="GV8" editor="number" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carrierodu" nls="carrierodu">
+    <sts>
+      <st id="ST" editor="quality" />
+      <st id="GV1" editor="temperature" />
+      <st id="GV2" editor="temperature" />
+      <st id="GV3" editor="number" />
+      <st id="GV4" editor="number" />
+      <st id="GV5" editor="number" />
+      <st id="GV6" editor="number" />
+      <st id="GV7" editor="yesno" />
+      <st id="GV8" editor="number" />
+      <st id="GV9" editor="number" />
+      <st id="GV10" editor="number" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carrierref" nls="carrierref">
+    <sts>
+      <st id="ST" editor="quality" />
+      <st id="GV1" editor="temperature" />
+      <st id="GV2" editor="temperature" />
+      <st id="GV3" editor="number" />
+      <st id="GV4" editor="number" />
+      <st id="GV5" editor="number" />
+      <st id="GV6" editor="percent" />
+      <st id="GV7" editor="number" />
+      <st id="GV8" editor="number" />
+      <st id="GV9" editor="number" />
+      <st id="GV10" editor="number" />
+      <st id="GV11" editor="number" />
+      <st id="GV12" editor="number" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carrierodurt" nls="carrierodurt">
+    <sts>
+      <st id="ST" editor="quality" />
+      <st id="GV1" editor="number" />
+      <st id="GV2" editor="number" />
+      <st id="GV3" editor="number" />
+      <st id="GV4" editor="number" />
+      <st id="GV5" editor="number" />
+      <st id="GV6" editor="number" />
+      <st id="GV7" editor="number" />
+      <st id="GV8" editor="number" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carriermaint" nls="carriermaint">
+    <sts>
+      <st id="ST" editor="quality" />
+      <st id="GV1" editor="percent" />
+      <st id="GV2" editor="percent" />
+      <st id="GV3" editor="percent" />
+      <st id="GV4" editor="percent" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodeDef>
+  <nodeDef id="carrierdiag" nls="carrierdiag">
+    <sts>
+      <st id="ST" editor="quality" />
+      <st id="GV1" editor="number" />
+      <st id="GV2" editor="number" />
+      <st id="GV3" editor="number" />
+      <st id="GV4" editor="number" />
+      <st id="GV5" editor="number" />
+      <st id="GV6" editor="number" />
+      <st id="GV7" editor="number" />
+      <st id="GV8" editor="number" />
+      <st id="GV9" editor="number" />
+      <st id="GV10" editor="number" />
+      <st id="GV11" editor="number" />
+      <st id="GV12" editor="number" />
+      <st id="GV13" editor="number" />
+      <st id="GV14" editor="number" />
+      <st id="GV15" editor="number" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodeDef>
+</nodeDefs>

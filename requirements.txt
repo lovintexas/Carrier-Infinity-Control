@@ -1,0 +1,2 @@
+udi_interface
+aioesphomeapi>=46
