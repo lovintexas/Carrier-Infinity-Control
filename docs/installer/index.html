@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrier Infinity Bridge Installer</title>
+<script type="module"
+src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module">
+</script>
+<style>
+body{font-family:system-ui,sans-serif;background:#f3f5f8;color:#15283c;margin:0}
+main{max-width:760px;margin:40px auto;padding:24px}
+section{background:white;border:1px solid #ddd;border-radius:12px;padding:24px;margin-bottom:16px}
+h1{font-size:30px}
+li{margin-bottom:12px}
+a{color:#185ba5}
+</style>
+</head>
+<body>
+<main>
+<h1>Carrier Infinity Bridge</h1>
+<p>Firmware installation for Universal Devices IoX.</p>
+<section>
+<h2>Install firmware</h2>
+<p>Waveshare ESP32-S3-Relay-6CH — Single zone</p>
+<p><strong>Development preview:</strong> USB provisioning has not yet been
+verified on a new board.</p>
+<ol>
+<li>Use Chrome or Microsoft Edge on your computer.</li>
+<li>Connect the ESP32 board using a USB data cable,
+with the HVAC bus disconnected.</li>
+<li>Click Connect below and select the ESP32 serial port.</li>
+<li>Install the firmware and configure your Wi-Fi connection.</li>
+<li>Find the bridge IP address in your router's DHCP client list.</li>
+</ol>
+<esp-web-install-button manifest="./manifest.json">
+</esp-web-install-button>
+</section>
+<section>
+<h2>Connect to Carrier Infinity Control</h2>
+<p>Follow the InfinitESP hardware and commissioning instructions.
+Do not connect a second SAM to an existing SAM-equipped bus.</p>
+<p>Return to the plugin configuration page, add a system,
+and enter the bridge's reserved private IP address.</p>
+<p>Restrict TCP ports 6053 and 23 to trusted hosts.
+Never expose them to the internet.</p>
+<a href="https://github.com/nebulous/infinitesp">InfinitESP documentation</a>
+</section>
+
+<section>
+<h2>Firmware files and source</h2>
+<ul>
+<li><a href="firmware.factory.bin" download>Factory firmware</a></li>
+<li><a href="carrier-usb-setup.yaml">ESPHome build configuration</a></li>
+<li><a href="SHA256SUMS">SHA-256 checksum</a></li>
+<li><a href="LICENSE">License</a> and <a href="NOTICE">Notice</a></li>
+</ul>
+<p>This firmware uses USB installation and Wi-Fi provisioning.
+Network OTA updates are not enabled in this preview.</p>
+</section>
+</main>
+</body>
+</html>

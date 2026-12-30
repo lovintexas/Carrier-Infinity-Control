@@ -1,0 +1,111 @@
+# Carrier Infinity Control — Waveshare ESP32-S3-Relay-6CH
+# USB-provisioning development build. One thermostat zone.
+# Build from the directory of the tested InfinitESP source checkout.
+# The binary must be tested before public release; no Wi-Fi secrets are embedded.
+substitutions:
+  name: carrier-bridge
+  friendly_name: Carrier Infinity Bridge
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  name_add_mac_suffix: true
+  project:
+    name: lovintexas.carrier-infinity-bridge
+    version: "0.1.0"
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+    version: recommended
+
+# ESP32-S3 native USB serial, independent of the ABCD UART.
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  baud_rate: 115200
+  level: WARN
+
+# No SSID, password, open fallback AP, web server or network OTA.
+# Improv provisions Wi-Fi over a physical USB connection.
+wifi:
+  reboot_timeout: 0s
+
+improv_serial:
+
+# Optional runtime-set device-specific key. Until a key is set, API access
+# is unencrypted; bench-test only on a restricted private network.
+api:
+  reboot_timeout: 0s
+  encryption: {}
+
+# Retain the time component used in the tested firmware. Clock-sync
+# availability depends on a valid time source.
+time:
+  - platform: homeassistant
+    id: homeassistant_time
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/nebulous/esphome-uart-link
+  - source:
+      type: local
+      path: components
+
+# Same RS485 pins, data rate and frame settings as the tested configuration.
+uart:
+  id: bus_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO18
+  baud_rate: 38400
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+  rx_buffer_size: 4096
+
+# SAM ASCII TCP diagnostics/control are unauthenticated. Restrict TCP 23
+# to eisy/Polisy and never forward it to the internet. No raw register writes.
+uart_tcp_server:
+  - id: ascii_uart
+    port: 23
+    max_clients: 4
+    client_mode: fanout
+    idle_timeout: 300s
+
+sam_ascii:
+  id: sam_ascii_server
+  infinitesp_id: infinitesp_hub
+  uart_id: ascii_uart
+  raw_writes: false
+
+# Only one SAM address may be active on the HVAC bus. Do not attach this
+# bridge to a system with another physical or emulated SAM. No zone
+# controller, NIM, experimental heat-source or relay control.
+infinitesp:
+  id: infinitesp_hub
+  uart_id: bus_uart
+  sam_address: 0x92
+
+climate:
+  - platform: infinitesp
+    infinitesp_id: infinitesp_hub
+    name: "Zone 1 Climate"
+    zone: 1
+
+sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+    entity_category: diagnostic
+
+select:
+  - platform: infinitesp
+    infinitesp_id: infinitesp_hub
+    name: "Displayed Zone"
+    type: displayed_zone
+
+button:
+  - platform: restart
+    name: "Restart"
+    entity_category: config
