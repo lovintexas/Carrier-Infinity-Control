@@ -10,3 +10,7 @@
     text-decoration: none;
 }
 .installer-link:hover { background: #124980; }
+#discovery-results:not(:empty){margin-top:12px}
+#connection-test{margin-top:14px}
+#connection-test p{margin:8px 0 0}
+.message.setup-warn{background:#fff0d7;color:#805318;border-color:#e7c890}

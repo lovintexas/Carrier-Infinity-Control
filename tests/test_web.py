@@ -3,6 +3,7 @@ import unittest
 import json
 import ssl
 import http.client
+from unittest.mock import patch
 from web_security import WebAuth
 from carrier_web import start_web
 from runtime import Runtime
@@ -39,6 +40,8 @@ class WebTests(unittest.TestCase):
                 self.assertNotIn(code,req("/")[1])
                 self.assertEqual(req("/api/status")[0],401)
                 self.assertEqual(req("/api/restart",{})[0],401)
+                self.assertEqual(req("/api/discover",{})[0],401)
+                self.assertEqual(req("/api/test-connection",{})[0],401)
                 self.assertEqual(req("/api/request-code",{"email":"test@example.com"})[0],401)
                 setup={"code":code,"password":"test-long-password","confirm":"test-long-password"}
                 self.assertEqual(req("/api/setup",setup,{"Origin":"https://evil.example"})[0],403)
@@ -53,6 +56,16 @@ class WebTests(unittest.TestCase):
                 self.assertTrue(state["restart_supported"])
                 csrf=state["csrf"]
                 h={"X-CSRF-Token":csrf}
+                self.assertEqual(req("/api/discover",{})[0],403)
+                self.assertEqual(req("/api/test-connection",{})[0],403)
+                self.assertEqual(req("/api/discover",{},{**h,"Origin":"https://evil.example"})[0],403)
+                self.assertIn("Discover ESP32 bridges",req("/")[1])
+                with patch("carrier_web.discover_bridges",return_value={"bridges":[],"unavailable":False}) as discover:
+                    self.assertEqual(req("/api/discover",{},h)[0],200)
+                    discover.assert_called_once_with(rt)
+                with patch("carrier_web.test_bridge",return_value={"status":"ok","messages":[]}) as test:
+                    self.assertEqual(req("/api/test-connection",{"host":"192.168.9.10"},h)[0],200)
+                    test.assert_called_once_with(rt,{"host":"192.168.9.10"})
                 self.assertEqual(req("/api/restart",{})[0],403)
                 self.assertEqual(req("/api/restart",{},{**h,"Origin":"https://evil.example"})[0],403)
                 self.assertEqual(restarts,[])

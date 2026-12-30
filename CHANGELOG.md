@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.4
+- Automatically opens Setup & systems for first-time users.
+- Automatic local ESP32 bridge discovery and IP address detection.
+- Connection testing for ESPHome and SAM interfaces.
+- IP reservation reminders and network troubleshooting.
+- Improved Add system manually and Edit navigation.
+- Avoids mDNS port conflicts on eisy.
+- Browser-based firmware installation remains a development preview.
+
+
 ## 0.1.3
 
 - Native IoX thermostat drivers and device classification for UD Mobile.

@@ -1,2 +1,3 @@
 udi_interface
 aioesphomeapi>=46
+zeroconf>=0.152.1

@@ -1,4 +1,4 @@
-# Carrier Infinity Control — v0.1.3
+# Carrier Infinity Control — v0.1.4
 
 Local control and monitoring of communicating Carrier Infinity and Bryant Evolution
 HVAC systems from Universal Devices IoX (eisy or Polisy), through a separately
@@ -13,7 +13,7 @@ with every Carrier or Bryant model.
    dependencies build. IoX API Access is not required.
 2. Open the plugin Overview and follow the one-time setup notice.
    Create your web password and sign in as admin.
-3. Under **Systems & settings**, click **Install ESP32 firmware**.
+3. Under **Setup & systems**, click **Install ESP32 firmware**.
    The [browser installer](https://lovintexas.github.io/Carrier-Infinity-Control/installer/)
    provides a single-zone Waveshare ESP32-S3-Relay-6CH development preview.
    USB flashing and Wi-Fi provisioning of this particular build are
@@ -25,7 +25,12 @@ with every Carrier or Bryant model.
 5. Reserve the bridge's private IPv4 address in your router. Allow eisy
    to reach TCP port 6053 and, if SAM is enabled, port 23. Restrict access
    to trusted hosts and never expose these ports to the internet.
-6. Add the bridge name and IP address under **Systems & settings**.
+6. Under **Setup & systems**, discover the bridge automatically or enter
+   its IP address manually. Test connection and reserve the discovered IP
+   in your router. Discovery uses mDNS; on routed VLANs manual IP entry
+   may be necessary. The connectivity test checks the ESPHome API and SAM
+   port from eisy/Polisy without sending HVAC commands.
+   Enter a system name.
    Enable API encryption only if configured on the bridge.
 7. Save and allow time for discovery and IoX node creation. Normal
    configuration changes do not require a plugin restart.

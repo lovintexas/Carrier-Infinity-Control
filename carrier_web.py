@@ -11,6 +11,7 @@ import ssl
 from urllib.parse import urlsplit
 from web_security import WebAuth, init_password, tls_context
 from core import UserError
+from bridge_setup import discover_bridges, test_bridge
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "persist"
@@ -21,6 +22,7 @@ def start_web(runtime, *, host="0.0.0.0", port=PORT, directory=DATA, logger=None
               auth=None, on_setup_complete=None, on_restart=None):
     auth = auth or WebAuth(directory)
     restart_lock = threading.Lock()
+    setup_probe_lock = threading.Lock()
     last_restart = -1e9
 
     class Handler(BaseHTTPRequestHandler):
@@ -134,6 +136,15 @@ def start_web(runtime, *, host="0.0.0.0", port=PORT, directory=DATA, logger=None
                     return self.json(401, {"error": "Login required"})
                 if not hmac.compare_digest(csrf, self.headers.get("X-CSRF-Token", "")):
                     return self.json(403, {"error": "CSRF token rejected"})
+                if path in ("/api/discover", "/api/test-connection"):
+                    if not setup_probe_lock.acquire(blocking=False):
+                        return self.json(429, {"error": "A network setup test is already running."})
+                    try:
+                        result = (discover_bridges(runtime) if path == "/api/discover"
+                                  else test_bridge(runtime, body))
+                        return self.json(200, result)
+                    finally:
+                        setup_probe_lock.release()
                 if path == "/api/restart":
                     if on_restart is None:
                         return self.json(503, {"error":"Restart from the plugin Overview page."})
